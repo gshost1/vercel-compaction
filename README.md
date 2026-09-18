@@ -65,6 +65,14 @@ gateway. The toast reads `kept N/M messages, no summary (…)`
 when the pruned history replaced the summary, or `fallback to built-in summary (…)`
 when not enough could be removed or the request failed.
 
+### Keeping the raw key out of Claude Code
+
+If you use a local key broker that mints short-lived tokens and proxies the
+gateway, launch Claude Code with two environment variables and no stored key:
+`AI_GATEWAY_API_KEY` set to the temporary token and `AI_GATEWAY_BASE_URL` set to
+the broker's URL for `/v4/ai/evaluation-model`. The URL must be https, or http on
+localhost. When the token expires the plugin falls back to the built-in summary.
+
 Project scope is recommended. See **What leaves your machine** below before
 installing it for every project.
 
@@ -98,7 +106,7 @@ transport, implement `JevAsker` (one `ask(state, questions)` method) and call
 | --- | --- | --- |
 | `apiKey` | `AI_GATEWAY_API_KEY` | Vercel AI Gateway key |
 | `model` | `typesafe-ai/jev` | Gateway id of the evaluation model |
-| `baseUrl` | gateway evaluation endpoint | https only; http allowed for localhost |
+| `baseUrl` | `AI_GATEWAY_BASE_URL`, else the gateway evaluation endpoint | https only; http allowed for localhost |
 | `keepThreshold` | `0.5` | Minimum keep probability for a call or result to stay |
 | `preserveRecentMessages` | `6` | Newest messages never touched (the first is always kept) |
 | `maxStateTokens` | `25000` | Estimated token ceiling for the state |

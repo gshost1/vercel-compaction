@@ -180,3 +180,22 @@ describe('baseUrl option', () => {
     expect(() => resolveHookConfig({ baseUrl: 'not a url' })).toThrow(/valid URL/);
   });
 });
+
+describe('AI_GATEWAY_BASE_URL', () => {
+  const env = (value?: string) => ({ env: { get: async (name: string) => (name === 'AI_GATEWAY_BASE_URL' ? value : undefined) } });
+
+  it('is used when the option is unset, and the option wins when set', async () => {
+    const { getBaseUrl, resolveHookConfig } = await import('../hooks/vercel-compaction.js');
+    const local = 'http://127.0.0.1:4100/gw/vercel/v4/ai/evaluation-model';
+    expect(await getBaseUrl(env(), resolveHookConfig({}))).toBeUndefined();
+    expect(await getBaseUrl(env(local), resolveHookConfig({}))).toBe(local);
+    expect(
+      await getBaseUrl(env(local), resolveHookConfig({ baseUrl: 'https://gateway.example/v4/ai/evaluation-model' })),
+    ).toBe('https://gateway.example/v4/ai/evaluation-model');
+  });
+
+  it('is validated like the option', async () => {
+    const { getBaseUrl, resolveHookConfig } = await import('../hooks/vercel-compaction.js');
+    await expect(getBaseUrl(env('http://example.com/x'), resolveHookConfig({}))).rejects.toThrow(/https/);
+  });
+});

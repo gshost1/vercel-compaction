@@ -9,7 +9,7 @@
       "name": "vercel-compaction",
       "source": "./",
       "description": "Verbatim context compaction for Claude Code, scored by Jev through the Vercel AI Gateway.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT"
     }
   ],

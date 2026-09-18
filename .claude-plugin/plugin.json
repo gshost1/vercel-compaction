@@ -1,6 +1,6 @@
 {
   "name": "vercel-compaction",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Verbatim context compaction for Claude Code, scored by Jev through the Vercel AI Gateway.",
   "license": "MIT",
   "userConfig": {

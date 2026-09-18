@@ -272,6 +272,21 @@ async function getApiKey(
   return undefined;
 }
 
+/**
+ * The endpoint: the `baseUrl` option, else `AI_GATEWAY_BASE_URL` from the
+ * environment, else the library default. The environment route lets a
+ * launcher point one session at a local key-broker gateway without touching
+ * stored settings. Either way the value passes `validateBaseUrl`.
+ */
+export async function getBaseUrl(
+  $: { env: { get: (name: string) => Promise<string | undefined> } },
+  config: HookConfig,
+): Promise<string | undefined> {
+  if (config.baseUrl) return config.baseUrl;
+  const fromEnv = await $.env.get('AI_GATEWAY_BASE_URL');
+  return fromEnv ? validateBaseUrl(fromEnv) : undefined;
+}
+
 function notify(
   $: {
     ui: {
@@ -291,7 +306,9 @@ export const register: Register = (on: On, options: PluginOptions) => {
 
   on('session.compact', async ($, event, next) => {
     try {
-      const config = { ...configured, apiKey: await getApiKey($, configured) };
+      const config: HookConfig = { ...configured, apiKey: await getApiKey($, configured) };
+      const baseUrl = await getBaseUrl($, configured);
+      if (baseUrl) config.baseUrl = baseUrl;
       const { result, messages } = await compactSession(event.messages, config, async (url, init) => {
         const response = await $.http.fetch(url, init);
         return { status: response.status, ok: response.ok, text: response.text };

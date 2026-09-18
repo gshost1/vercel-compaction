@@ -15,7 +15,8 @@ The key is read from the `apiKey` plugin option, then `AI_GATEWAY_API_KEY` in th
 environment, then `env.AI_GATEWAY_API_KEY` in settings. The environment variable
 is the recommended setup.
 
-`baseUrl` must be https, or http on localhost, and must not embed credentials.
+The endpoint is the `baseUrl` option, then `AI_GATEWAY_BASE_URL` in the
+environment, then the public gateway. `baseUrl` (from either source) must be https, or http on localhost, and must not embed credentials.
 The key and the conversation state are sent to it, so set it only to a host you
 trust. A bad value throws at load instead of silently using the default.
 

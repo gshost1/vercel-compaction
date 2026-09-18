@@ -1,0 +1,72 @@
+{
+  "name": "vercel-compaction",
+  "version": "0.1.0",
+  "description": "Verbatim context compaction for Claude Code, scored by Jev through the Vercel AI Gateway.",
+  "license": "MIT",
+  "userConfig": {
+    "apiKey": {
+      "type": "string",
+      "title": "Vercel AI Gateway key",
+      "description": "Vercel AI Gateway API key. Leave unset to use AI_GATEWAY_API_KEY from the environment.",
+      "sensitive": true
+    },
+    "keepThreshold": {
+      "type": "number",
+      "title": "Keep threshold",
+      "description": "Minimum probability that a tool call or tool result is still needed; below it the item is removed.",
+      "default": 0.5
+    },
+    "preserveRecentMessages": {
+      "type": "number",
+      "title": "Recent messages to preserve",
+      "description": "Number of newest messages pinned from compaction.",
+      "default": 6
+    },
+    "compactAtPercent": {
+      "type": "number",
+      "title": "Compaction percentage",
+      "description": "Context percentage at which turn.complete requests compaction.",
+      "default": 60
+    },
+    "minReductionRatio": {
+      "type": "number",
+      "title": "Minimum reduction ratio",
+      "description": "Minimum estimated character reduction required to replace history.",
+      "default": 0.25
+    },
+    "maxStateTokens": {
+      "type": "number",
+      "title": "Maximum state tokens",
+      "description": "Estimated token budget for the conversation state sent with every request.",
+      "default": 25000
+    },
+    "maxRequestTokens": {
+      "type": "number",
+      "title": "Maximum request tokens",
+      "description": "Estimated token budget for state plus questions in one request.",
+      "default": 30000
+    },
+    "truncateHeadChars": {
+      "type": "number",
+      "title": "Truncated tool result head",
+      "description": "Characters of a tool result kept when the model decides its full output is no longer needed; 0 keeps only the note.",
+      "default": 300
+    },
+    "model": {
+      "type": "string",
+      "title": "Evaluation model",
+      "description": "Gateway model id of the evaluation model.",
+      "default": "typesafe-ai/jev"
+    },
+    "baseUrl": {
+      "type": "string",
+      "title": "Gateway endpoint URL",
+      "description": "Overrides https://ai-gateway.vercel.sh/v4/ai/evaluation-model. Must be https, or http on localhost. The API key and the conversation state are sent here."
+    }
+  },
+  "author": {
+    "name": "gshost1",
+    "url": "https://github.com/gshost1"
+  },
+  "repository": "https://github.com/gshost1/vercel-compaction"
+}

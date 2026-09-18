@@ -1,0 +1,17 @@
+{
+  "name": "vercel-compaction",
+  "owner": {
+    "name": "gshost1",
+    "url": "https://github.com/gshost1"
+  },
+  "plugins": [
+    {
+      "name": "vercel-compaction",
+      "source": "./",
+      "description": "Verbatim context compaction for Claude Code, scored by Jev through the Vercel AI Gateway.",
+      "version": "0.1.0",
+      "license": "MIT"
+    }
+  ],
+  "description": "Verbatim context compaction for Claude Code over the Vercel AI Gateway."
+}

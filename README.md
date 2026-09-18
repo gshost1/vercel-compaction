@@ -130,7 +130,8 @@ transport, implement `JevAsker` (one `ask(state, questions)` method) and call
 
 ```sh
 npm install
-npm run typecheck
+npm run typecheck        # library
+npm run typecheck:hooks  # hook; first run /plugin-types types inside Claude Code
 npm test
 npm run build
 npm run validate:plugin

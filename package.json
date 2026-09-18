@@ -20,9 +20,9 @@
   ],
   "scripts": {
     "build": "tsc",
-    "typecheck": "tsc --noEmit && npm run typecheck:hooks",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "typecheck:hooks": "tsc -p tsconfig.hooks.json",
+    "typecheck:hooks": "test -f types/claude-code.d.ts || { echo 'Generate the Claude Code types first: run /plugin-types types inside Claude Code.'; exit 1; } && tsc -p tsconfig.hooks.json",
     "validate:plugin": "claude plugin validate .claude-plugin/plugin.json"
   },
   "devDependencies": {
